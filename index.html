@@ -1,56 +1,434 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nightwall — free, carefully curated wallpapers for your phone and desktop.">
-  <meta name="theme-color" content="#090b12">
-  <title>Nightwall — Wallpapers for your screen</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080d">
+<meta name="description" content="Explore beautiful free mobile and 4K wallpapers at Nightwall.">
+<title>Nightwall | Wallpapers Beyond Ordinary</title>
+
+<style>
+:root {
+ --bg:#08080d;
+ --card:#14141d;
+ --text:#f8f6ff;
+ --muted:#a6a1b1;
+ --purple:#b89aff;
+ --gold:#d7bd87;
+ --border:#292735;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header {
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:#08080df2;
+ border-bottom:1px solid var(--border);
+ padding:20px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo {
+ font-size:24px;
+ font-weight:800;
+ letter-spacing:3px;
+}
+.logo span {color:var(--purple)}
+nav {display:flex;gap:22px}
+nav a {
+ color:var(--muted);
+ text-decoration:none;
+ font-size:13px;
+}
+nav a:hover {color:white}
+.hero {
+ min-height:430px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:70px 20px;
+ background:radial-gradient(ellipse at center bottom,#34234d,transparent 65%);
+}
+.eyebrow {
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:11px;
+ font-weight:bold;
+}
+.hero h1 {
+ font-size:clamp(45px,8vw,82px);
+ line-height:1.08;
+ margin:20px 0;
+ letter-spacing:-3px;
+}
+.hero h1 span {color:var(--purple)}
+.hero p {
+ max-width:490px;
+ color:var(--muted);
+ line-height:1.8;
+ font-size:15px;
+}
+.btn {
+ display:inline-block;
+ background:var(--purple);
+ color:#15101e;
+ padding:15px 27px;
+ border:0;
+ border-radius:4px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:20px;
+}
+main {
+ max-width:1400px;
+ margin:auto;
+ padding:0 5%;
+}
+.section {padding:50px 0}
+.section h2 {font-size:27px;margin-bottom:8px}
+.subtitle {color:var(--muted);font-size:13px}
+.search {
+ width:100%;
+ padding:16px;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:5px;
+ color:white;
+ outline:none;
+ margin:22px 0;
+}
+.search:focus {border-color:var(--purple)}
+.filters {
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:25px;
+}
+.filter {
+ border:1px solid var(--border);
+ background:var(--card);
+ color:var(--muted);
+ padding:10px 17px;
+ border-radius:30px;
+}
+.filter.active {
+ background:var(--purple);
+ color:#15101e;
+ border-color:var(--purple);
+}
+.gallery {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;
+}
+.wallpaper {
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:7px;
+ overflow:hidden;
+ transition:.25s;
+}
+.wallpaper:hover {
+ transform:translateY(-5px);
+ border-color:var(--purple);
+}
+.wallpaper img {
+ width:100%;
+ height:250px;
+ object-fit:cover;
+ display:block;
+ background:#1a1821;
+}
+.info {padding:14px}
+.info-top {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+.info h3 {font-size:15px;margin:0}
+.tag {
+ font-size:10px;
+ color:var(--purple);
+ border:1px solid #b89aff66;
+ padding:5px 8px;
+}
+.info p {font-size:11px;color:var(--muted)}
+.download {
+ width:100%;
+ padding:12px;
+ background:#211e2b;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:4px;
+}
+.download:hover {
+ background:var(--purple);
+ color:#15101e;
+}
+.empty {
+ grid-column:1/-1;
+ text-align:center;
+ color:var(--muted);
+ padding:40px;
+}
+.premium {
+ text-align:center;
+ padding:65px 20px;
+ margin:35px 0;
+ border:1px solid #d7bd8755;
+ border-radius:8px;
+ background:linear-gradient(130deg,#17121f,#282036,#101018);
+}
+.premium h2 {font-size:32px}
+.gold {color:var(--gold)}
+.premium p {
+ color:var(--muted);
+ line-height:1.8;
+}
+.premium button {
+ background:transparent;
+ color:var(--gold);
+ border:1px solid var(--gold);
+ padding:13px 25px;
+ border-radius:4px;
+ margin-top:15px;
+}
+footer {
+ border-top:1px solid var(--border);
+ text-align:center;
+ padding:30px 15px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+}
+footer strong {color:white;letter-spacing:3px}
+@media(max-width:800px) {
+ .gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px) {
+ header {padding:17px}
+ .logo {font-size:19px}
+ nav {gap:12px}
+ nav a {font-size:11px}
+ .hero {min-height:370px}
+ main {padding:0 15px}
+ .gallery {gap:10px}
+ .wallpaper img {height:180px}
+ .info {padding:9px}
+ .info h3 {font-size:12px}
+ .info-top {align-items:flex-start;flex-direction:column}
+ .section h2 {font-size:23px}
+}
+@media(max-width:360px) {
+ .gallery {grid-template-columns:1fr}
+ .wallpaper img {height:230px}
+}
+</style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Nightwall home"><span class="brand-mark">N</span> nightwall<span class="dot">.</span></a>
-    <nav><a href="#gallery">Explore</a><a href="#about">About</a></nav>
-    <a class="header-cta" href="#gallery">Explore wallpapers <span>↗</span></a>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> A quieter place for beautiful screens</div>
-      <h1>Find your <em>night</em><br>side of the world.</h1>
-      <p class="hero-copy">Thoughtfully selected wallpapers. Made to give your screen a little more character.</p>
-      <a class="primary-button" href="#gallery">Discover wallpapers <span>↓</span></a>
-      <div class="hero-note">FREE DOWNLOADS <span>·</span> ORIGINAL ARTWORK <span>·</span> MADE FOR YOUR SCREEN</div>
-      <div class="orb orb-one"></div><div class="orb orb-two"></div>
-    </section>
+<header>
+ <a href="#" class="logo" style="text-decoration:none;color:white">
+ NIGHT<span>WALL</span>
+ </a>
+ <nav>
+  <a href="#explore">Explore</a>
+  <a href="#premium">Premium</a>
+ </nav>
+</header>
 
-    <section class="gallery-section" id="gallery">
-      <div class="section-top">
-        <div><div class="eyebrow muted">THE COLLECTION</div><h2>Find your frame.</h2></div>
-        <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search wallpapers..." aria-label="Search wallpapers"></div>
-      </div>
-      <div class="filters" id="filters">
-        <button class="filter active" data-filter="All">All</button>
-        <button class="filter" data-filter="Nature">Nature</button>
-        <button class="filter" data-filter="Minimal">Minimal</button>
-        <button class="filter" data-filter="Abstract">Abstract</button>
-        <button class="filter" data-filter="Night">Night</button>
-      </div>
-      <div class="gallery" id="gallery-grid" aria-live="polite"></div>
-      <p class="empty" id="empty" hidden>No wallpapers found. Try another search.</p>
-      <p class="gallery-foot">New wallpapers will be added regularly. All downloads are free.</p>
-    </section>
+<section class="hero">
+ <div class="eyebrow">THE ART OF YOUR SCREEN</div>
+ <h1>Beyond<br><span>Ordinary.</span></h1>
+ <p>
+ Discover extraordinary wallpapers.
+ Give your screen a new identity with
+ beautiful digital aesthetics.
+ </p>
+ <a class="btn" href="#explore">EXPLORE COLLECTION</a>
+</section>
 
-    <section class="about" id="about">
-      <div class="about-symbol">✳</div>
-      <div><div class="eyebrow muted">ABOUT NIGHTWALL</div><h2>Made for the moments<br>between the noise.</h2></div>
-      <p>Nightwall is an independent wallpaper collection focused on atmosphere, colour and detail. Every image is published with care. Please respect the creator's rights and the usage terms shown with each wallpaper.</p>
-    </section>
-  </main>
+<main>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">N</span> nightwall<span class="dot">.</span></a><span>© <span id="year"></span> Nightwall. All rights reserved.</span><a href="mailto:hello@nightwall.example">Contact</a></footer>
-  <script src="wallpapers.js"></script>
-  <script src="app.js"></script>
+<section class="section" id="explore">
+ <h2>Explore Collection</h2>
+ <div class="subtitle">Find the perfect wallpaper for your screen.</div>
+
+ <input class="search" id="search"
+ type="search" placeholder="Search wallpapers...">
+
+ <div class="filters">
+  <button class="filter active" data-filter="all">All</button>
+  <button class="filter" data-filter="mobile">Mobile</button>
+  <button class="filter" data-filter="4k">4K</button>
+  <button class="filter" data-filter="nature">Nature</button>
+  <button class="filter" data-filter="abstract">Abstract</button>
+ </div>
+
+ <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="premium" id="premium">
+ <div class="eyebrow gold">EXCLUSIVE COLLECTION</div>
+ <h2>Experience <span class="gold">Premium.</span></h2>
+ <p>
+ Discover exclusive digital art and exceptional
+ wallpaper collections. Premium downloads coming soon.
+ </p>
+ <button onclick="premiumMessage()">
+ ✦ EXPLORE PREMIUM
+ </button>
+</section>
+
+</main>
+
+<footer>
+ <strong>NIGHTWALL</strong><br>
+ Wallpapers Beyond Ordinary.<br>
+ © 2026 Nightwall. All rights reserved.
+</footer>
+
+<script>
+const wallpapers = [
+ {
+  title:"Midnight Mountains",
+  category:"nature",
+  format:"4k",
+  image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+ },
+ {
+  title:"Purple Dreams",
+  category:"abstract",
+  format:"mobile",
+  image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+ },
+ {
+  title:"Ocean Silence",
+  category:"nature",
+  format:"4k",
+  image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+ },
+ {
+  title:"Dark Universe",
+  category:"abstract",
+  format:"mobile",
+  image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85"
+ },
+ {
+  title:"Golden Horizon",
+  category:"nature",
+  format:"4k",
+  image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+ },
+ {
+  title:"Forest Escape",
+  category:"nature",
+  format:"mobile",
+  image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85"
+ }
+];
+
+let activeFilter="all";
+
+const gallery=document.getElementById("gallery");
+const search=document.getElementById("search");
+
+function render() {
+ const term=search.value.trim().toLowerCase();
+
+ const results=wallpapers.filter(w=>{
+  const filterMatch=activeFilter==="all" ||
+   w.category===activeFilter ||
+   w.format===activeFilter;
+
+  const searchMatch=
+   w.title.toLowerCase().includes(term) ||
+   w.category.includes(term) ||
+   w.format.includes(term);
+
+  return filterMatch && searchMatch;
+ });
+
+ gallery.innerHTML="";
+
+ if(!results.length) {
+  gallery.innerHTML=
+   '<div class="empty">No wallpapers found.</div>';
+  return;
+ }
+
+ results.forEach(w=>{
+  const card=document.createElement("article");
+  card.className="wallpaper";
+
+  const img=document.createElement("img");
+  img.src=w.image;
+  img.alt=w.title;
+  img.loading="lazy";
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  const top=document.createElement("div");
+  top.className="info-top";
+
+  const title=document.createElement("h3");
+  title.textContent=w.title;
+
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent=w.format.toUpperCase();
+
+  const desc=document.createElement("p");
+  desc.textContent=w.category.toUpperCase()+" COLLECTION";
+
+  const button=document.createElement("button");
+  button.className="download";
+  button.textContent="↓ Download Wallpaper";
+
+  button.addEventListener("click",()=>{
+   window.open(w.image,"_blank","noopener");
+  });
+
+  top.append(title,tag);
+  info.append(top,desc,button);
+  card.append(img,info);
+  gallery.append(card);
+ });
+}
+
+document.querySelectorAll(".filter").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(b=>
+   b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  activeFilter=button.dataset.filter;
+  render();
+ });
+});
+
+search.addEventListener("input",render);
+
+function premiumMessage() {
+ alert("Nightwall Premium is coming soon!");
+}
+
+render();
+</script>
+
 </body>
 </html>
