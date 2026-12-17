@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nightwall — free, carefully curated wallpapers for your phone and desktop.">
+  <meta name="theme-color" content="#090b12">
+  <title>Nightwall — Wallpapers for your screen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Nightwall home"><span class="brand-mark">N</span> nightwall<span class="dot">.</span></a>
+    <nav><a href="#gallery">Explore</a><a href="#about">About</a></nav>
+    <a class="header-cta" href="#gallery">Explore wallpapers <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> A quieter place for beautiful screens</div>
+      <h1>Find your <em>night</em><br>side of the world.</h1>
+      <p class="hero-copy">Thoughtfully selected wallpapers. Made to give your screen a little more character.</p>
+      <a class="primary-button" href="#gallery">Discover wallpapers <span>↓</span></a>
+      <div class="hero-note">FREE DOWNLOADS <span>·</span> ORIGINAL ARTWORK <span>·</span> MADE FOR YOUR SCREEN</div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-top">
+        <div><div class="eyebrow muted">THE COLLECTION</div><h2>Find your frame.</h2></div>
+        <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search wallpapers..." aria-label="Search wallpapers"></div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Nature">Nature</button>
+        <button class="filter" data-filter="Minimal">Minimal</button>
+        <button class="filter" data-filter="Abstract">Abstract</button>
+        <button class="filter" data-filter="Night">Night</button>
+      </div>
+      <div class="gallery" id="gallery-grid" aria-live="polite"></div>
+      <p class="empty" id="empty" hidden>No wallpapers found. Try another search.</p>
+      <p class="gallery-foot">New wallpapers will be added regularly. All downloads are free.</p>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-symbol">✳</div>
+      <div><div class="eyebrow muted">ABOUT NIGHTWALL</div><h2>Made for the moments<br>between the noise.</h2></div>
+      <p>Nightwall is an independent wallpaper collection focused on atmosphere, colour and detail. Every image is published with care. Please respect the creator's rights and the usage terms shown with each wallpaper.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">N</span> nightwall<span class="dot">.</span></a><span>© <span id="year"></span> Nightwall. All rights reserved.</span><a href="mailto:hello@nightwall.example">Contact</a></footer>
+  <script src="wallpapers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
