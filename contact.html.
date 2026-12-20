@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Nightwall for questions, feedback and support.">
+  <title>Contact Us | Nightwall</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 30px 20px;
+      background: #08080d;
+      color: #f8f6ff;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+    main {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 35px;
+      background: #14141d;
+      border: 1px solid #292735;
+      border-radius: 14px;
+    }
+    h1 { color: #b89aff; }
+    a { color: #b89aff; }
+    .email {
+      display: inline-block;
+      padding: 12px 18px;
+      background: #b89aff;
+      color: #171020;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Contact Nightwall</h1>
+    <p>We would love to hear from you!</p>
+
+    <p>
+      Have a question, suggestion, feedback or
+      need help with our wallpapers?
+      Feel free to contact us.
+    </p>
+
+    <h3>Email Support</h3>
+    <a class="email"
+       href="mailto:Horrendousevil528@gmail.com">
+       Horrendousevil528@gmail.com
+    </a>
+
+    <p>We will try to respond as soon as possible.</p>
+
+    <p><a href="index.html">← Back to Home</a></p>
+  </main>
+</body>
+</html>
